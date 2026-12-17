@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asbestron</title>
+<meta name="description" content="Asbestron: Asbesti RF ile tespit eden, dönüştüren ve doğrulayan sistem.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0f13; --bg2:#12171d; --card:#161c23; --line:#242c36;
+    --text:#e9edf2; --mut:#93a0b0; --accent:#f97316; --blue:#3b82f6; --green:#22c55e;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.65;font-size:17px}
+  h1,h2,h3,.logo{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.15}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+  header{position:sticky;top:0;z-index:10;background:rgba(12,15,19,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-weight:700;letter-spacing:.06em;font-size:20px}
+  .logo span{color:var(--accent)}
+  .links{display:flex;gap:24px;align-items:center}
+  .links a{text-decoration:none;color:var(--mut);font-size:15px}
+  .links a:hover{color:var(--text)}
+  .lang{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:6px 14px;font:500 14px Inter,sans-serif;cursor:pointer}
+  .lang:hover{border-color:var(--accent)}
+
+  .hero{padding:110px 0 90px;border-bottom:1px solid var(--line)}
+  .tag{display:inline-block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);border:1px solid #5a2c0e;background:#1d130b;border-radius:999px;padding:5px 12px;margin-bottom:22px}
+  .hero h1{font-size:clamp(40px,6vw,68px);font-weight:700;max-width:14ch}
+  .hero h1 em{font-style:normal;color:var(--accent)}
+  .hero p{color:var(--mut);font-size:19px;max-width:60ch;margin-top:22px}
+  .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+  .btn{display:inline-block;padding:13px 22px;border-radius:10px;font-weight:500;text-decoration:none}
+  .btn.pri{background:var(--accent);color:#fff}
+  .btn.sec{border:1px solid var(--line);color:var(--text)}
+
+  section{padding:90px 0;border-bottom:1px solid var(--line)}
+  .kicker{color:var(--accent);font-size:13px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
+  section h2{font-size:clamp(28px,4vw,40px);max-width:22ch}
+  .lead{color:var(--mut);max-width:65ch;margin-top:16px}
+
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+  .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:44px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px}
+  .card h3{font-size:20px;margin-bottom:8px}
+  .card p{color:var(--mut);font-size:16px}
+  .num{font-family:"Space Grotesk",sans-serif;font-size:14px;color:var(--mut);margin-bottom:14px}
+  .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:middle}
+  .s1 .dot{background:var(--blue)} .s2 .dot{background:var(--accent)} .s3 .dot{background:var(--green)}
+  .s1{border-top:3px solid var(--blue)} .s2{border-top:3px solid var(--accent)} .s3{border-top:3px solid var(--green)}
+
+  .stat{font-family:"Space Grotesk",sans-serif;font-size:34px;font-weight:700;color:var(--text)}
+  .list{list-style:none;margin-top:14px}
+  .list li{padding:10px 0;border-bottom:1px solid var(--line);color:var(--mut);font-size:16px}
+  .list li:last-child{border-bottom:0}
+  .list b{color:var(--text);font-weight:500}
+  .badge{display:inline-block;font-size:12px;padding:3px 9px;border-radius:999px;margin-left:6px;vertical-align:middle}
+  .ok{background:#0d2b1a;color:#86efac;border:1px solid #1f6b3e}
+  .wip{background:#2a1a0b;color:#fdba74;border:1px solid #7a3f12}
+
+  .contact{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:44px}
+  .contact a{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px;transition:border-color .2s}
+  .contact a:hover{border-color:var(--accent)}
+  .contact .k{color:var(--mut);font-size:14px;margin-bottom:6px}
+  .contact .v{font-family:"Space Grotesk",sans-serif;font-size:22px;word-break:break-all}
+  @media (max-width:820px){.contact{grid-template-columns:1fr}}
+  footer{padding:40px 0;color:var(--mut);font-size:14px}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+  @media (max-width:820px){
+    .grid3,.grid2{grid-template-columns:1fr}
+    .links a{display:none}
+    .hero{padding:70px 0 60px}
+    section{padding:64px 0}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="logo">ASBES<span>TRON</span></div>
+    <nav class="links">
+      <a href="#problem" data-tr="Sorun" data-en="Problem">Sorun</a>
+      <a href="#cozum" data-tr="Çözüm" data-en="Solution">Çözüm</a>
+      <a href="#prototip" data-tr="Prototip" data-en="Prototype">Prototip</a>
+      <a href="#kaplama" data-tr="Kaplama" data-en="Coating">Kaplama</a>
+      <a href="#iletisim" data-tr="İletişim" data-en="Contact">İletişim</a>
+      <button class="lang" id="lang" aria-label="Dil değiştir / Change language">EN</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <div class="tag" data-tr="Bulmak · Yok etmek · Kanıtlamak" data-en="Detect · Destroy · Verify">Bulmak · Yok etmek · Kanıtlamak</div>
+      <h1 data-tr="Asbesti <em>bulan</em>, yok eden ve yok ettiğini kanıtlayan sistem" data-en="The system that <em>finds</em> asbestos, destroys it and proves it">Asbesti <em>bulan</em>, yok eden ve yok ettiğini kanıtlayan sistem</h1>
+      <p data-tr="Asbestron, inşaat atıklarındaki asbesti radyo frekansı (RF) ve yapay zekâ ile tespit etmek, mikrodalga ile zararsız hale getirmek ve dönüşümü yine RF sinyaliyle doğrulamak için tasarlanmış bir sistem." data-en="Asbestron is a system designed to detect asbestos in construction waste using radio frequency (RF) and AI, render it harmless with microwaves, and verify the conversion using the same RF signal.">Asbestron, inşaat atıklarındaki asbesti radyo frekansı (RF) ve yapay zekâ ile tespit etmek, mikrodalga ile zararsız hale getirmek ve dönüşümü yine RF sinyaliyle doğrulamak için tasarlanmış bir sistem.</p>
+      <div class="cta">
+        <a class="btn pri" href="#cozum" data-tr="Nasıl çalışır?" data-en="How it works">Nasıl çalışır?</a>
+        <a class="btn sec" href="#prototip" data-tr="Prototip" data-en="Prototype">Prototip</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="problem">
+    <div class="wrap">
+      <div class="kicker" data-tr="Sorun" data-en="The problem">Sorun</div>
+      <h2 data-tr="Asbest yasaklandı, ama binalardan gitmedi" data-en="Asbestos was banned, but it never left our buildings">Asbest yasaklandı, ama binalardan gitmedi</h2>
+      <p class="lead" data-tr="Türkiye'de asbest 2010'da yasaklandı. Ancak bu tarihten önce yapılmış binalarda hâlâ bulunuyor. Yıkım, kentsel dönüşüm ve depremler sırasında asbest lifleri havaya karışabiliyor. Asbest kanserojen bir malzeme ve etkileri yıllar sonra ortaya çıkıyor." data-en="Asbestos was banned in Türkiye in 2010, yet it remains in buildings constructed before then. During demolition, urban renewal and earthquakes, asbestos fibres can become airborne. Asbestos is a carcinogen whose effects appear years later.">Türkiye'de asbest 2010'da yasaklandı. Ancak bu tarihten önce yapılmış binalarda hâlâ bulunuyor. Yıkım, kentsel dönüşüm ve depremler sırasında asbest lifleri havaya karışabiliyor. Asbest kanserojen bir malzeme ve etkileri yıllar sonra ortaya çıkıyor.</p>
+      <div class="grid2">
+        <div class="card">
+          <h3 data-tr="Tespit yavaş" data-en="Detection is slow">Tespit yavaş</h3>
+          <p data-tr="Bir atıkta asbest olup olmadığını anlamak için numune genellikle laboratuvara gönderiliyor ve sonuç günler sürebiliyor." data-en="To find out whether waste contains asbestos, samples are usually sent to a lab, and results can take days.">Bir atıkta asbest olup olmadığını anlamak için numune genellikle laboratuvara gönderiliyor ve sonuç günler sürebiliyor.</p>
+        </div>
+        <div class="card">
+          <h3 data-tr="Yok etmek pahalı" data-en="Destruction is expensive">Yok etmek pahalı</h3>
+          <p data-tr="Asbesti kalıcı olarak dönüştüren yöntemler pahalı ve büyük tesisler gerektiriyor. Bu yüzden asbestli atık çoğunlukla sadece gömülüyor." data-en="Methods that permanently convert asbestos are costly and need large facilities, so asbestos waste is mostly just buried.">Asbesti kalıcı olarak dönüştüren yöntemler pahalı ve büyük tesisler gerektiriyor. Bu yüzden asbestli atık çoğunlukla sadece gömülüyor.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cozum">
+    <div class="wrap">
+      <div class="kicker" data-tr="Çözüm" data-en="Our solution">Çözüm</div>
+      <h2 data-tr="Tek haznede üç adım" data-en="Three steps in one chamber">Tek haznede üç adım</h2>
+      <p class="lead" data-tr="Asbestron kapalı, negatif basınçlı bir haznede çalışmak üzere tasarlandı. Böylece lifler işlem boyunca dışarı kaçmıyor." data-en="Asbestron is designed to operate inside a sealed, negative-pressure chamber, so fibres cannot escape during processing.">Asbestron kapalı, negatif basınçlı bir haznede çalışmak üzere tasarlandı. Böylece lifler işlem boyunca dışarı kaçmıyor.</p>
+      <div class="grid3">
+        <div class="card s1">
+          <div class="num">01</div>
+          <h3><span class="dot"></span><span data-tr="Tara" data-en="Scan">Tara</span></h3>
+          <p data-tr="Düşük güçlü RF sinyali malzemeden geçer. Her malzemenin kendine özgü bir sinyal imzası vardır. Yapay zekâ modeli bu imzadan malzemeyi sınıflandırır." data-en="A low-power RF signal passes through the material. Every material has a distinct signal signature, which an AI model uses to classify it.">Düşük güçlü RF sinyali malzemeden geçer. Her malzemenin kendine özgü bir sinyal imzası vardır. Yapay zekâ modeli bu imzadan malzemeyi sınıflandırır.</p>
+        </div>
+        <div class="card s2">
+          <div class="num">02</div>
+          <h3><span class="dot"></span><span data-tr="Dönüştür" data-en="Convert">Dönüştür</span></h3>
+          <p data-tr="Asbest 1000°C'nin üzerine ısıtıldığında iğne şeklindeki lifleri kalıcı olarak bozulur ve lifsiz minerallere dönüşür. Asbestron bu ısıtmayı mikrodalga ile yapmak üzere tasarlandı." data-en="When heated above 1000°C, asbestos loses its needle-like fibre structure permanently and turns into non-fibrous minerals. Asbestron is designed to do this heating with microwaves.">Asbest 1000°C'nin üzerine ısıtıldığında iğne şeklindeki lifleri kalıcı olarak bozulur ve lifsiz minerallere dönüşür. Asbestron bu ısıtmayı mikrodalga ile yapmak üzere tasarlandı.</p>
+        </div>
+        <div class="card s3">
+          <div class="num">03</div>
+          <h3><span class="dot"></span><span data-tr="Doğrula" data-en="Verify">Doğrula</span></h3>
+          <p data-tr="Malzemenin yapısı değişince RF imzası da değişir. Sistem, dönüşümün tamamlandığını numuneyi laboratuvara göndermeden aynı sinyalle izlemeyi hedefliyor." data-en="When the material's structure changes, so does its RF signature. The system aims to confirm the conversion with the same signal, without sending samples to a lab.">Malzemenin yapısı değişince RF imzası da değişir. Sistem, dönüşümün tamamlandığını numuneyi laboratuvara göndermeden aynı sinyalle izlemeyi hedefliyor.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="prototip">
+    <div class="wrap">
+      <div class="kicker" data-tr="Prototip" data-en="Prototype">Prototip</div>
+      <h2 data-tr="Neyi gösterdik, neyi tasarladık" data-en="What we've built, and what we've designed">Neyi gösterdik, neyi tasarladık</h2>
+      <p class="lead" data-tr="Prototipimiz, sistemin ilkesini düşük maliyetli bileşenlerle gösteriyor. Asbestin ayırt edilmesi geniş bantlı RF spektrumu gerektirdiği için bu kısmı elektromanyetik simülasyon ve yapay zekâ modeliyle çalıştık." data-en="Our prototype demonstrates the principle with low-cost components. Distinguishing asbestos itself requires a wideband RF spectrum, which we studied with electromagnetic simulation and an AI model.">Prototipimiz, sistemin ilkesini düşük maliyetli bileşenlerle gösteriyor. Asbestin ayırt edilmesi geniş bantlı RF spektrumu gerektirdiği için bu kısmı elektromanyetik simülasyon ve yapay zekâ modeliyle çalıştık.</p>
+      <div class="grid2">
+        <div class="card">
+          <ul class="list">
+            <li><b data-tr="Malzeme sınıflandırma" data-en="Material classification">Malzeme sınıflandırma</b> <span class="badge ok" data-tr="Çalışıyor" data-en="Working">Çalışıyor</span><br><span data-tr="2,4 GHz sinyal zayıflaması ve kütle ölçümüyle beton, tuğla, alçı, cam yünü, demir ve alüminyumu ayırt ediyor." data-en="Distinguishes concrete, brick, plaster, glass wool, iron and aluminium using 2.4 GHz signal attenuation and mass.">2,4 GHz sinyal zayıflaması ve kütle ölçümüyle beton, tuğla, alçı, cam yünü, demir ve alüminyumu ayırt ediyor.</span></li>
+            <li><b data-tr="İnternetsiz mobil uygulama" data-en="Offline mobile app">İnternetsiz mobil uygulama</b> <span class="badge ok" data-tr="Çalışıyor" data-en="Working">Çalışıyor</span><br><span data-tr="Sonuçlar Bluetooth ya da USB ile anında ekrana geliyor." data-en="Results appear instantly via Bluetooth or USB.">Sonuçlar Bluetooth ya da USB ile anında ekrana geliyor.</span></li>
+            <li><b data-tr="Asbest tespiti" data-en="Asbestos detection">Asbest tespiti</b> <span class="badge wip" data-tr="Simülasyon" data-en="Simulation">Simülasyon</span><br><span data-tr="Ansys HFSS ile RF simülasyonu ve 1D-CNN modeliyle." data-en="RF simulation with Ansys HFSS and a 1D-CNN model.">Ansys HFSS ile RF simülasyonu ve 1D-CNN modeliyle.</span></li>
+            <li><b data-tr="Mikrodalga dönüşüm" data-en="Microwave conversion">Mikrodalga dönüşüm</b> <span class="badge wip" data-tr="Tasarım" data-en="Design">Tasarım</span><br><span data-tr="Güvenlik ve mevzuat nedeniyle prototipte çalıştırılmıyor." data-en="Not operated in the prototype for safety and regulatory reasons.">Güvenlik ve mevzuat nedeniyle prototipte çalıştırılmıyor.</span></li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="stat">&lt; 15.000 TL</div>
+          <p data-tr="Hedef cihaz maliyeti. Sistem pahalı özel ekipman yerine yaygın ve kanıtlanmış bileşenlere dayanıyor." data-en="Target device cost. The system relies on common, proven components rather than expensive specialised equipment.">Hedef cihaz maliyeti. Sistem pahalı özel ekipman yerine yaygın ve kanıtlanmış bileşenlere dayanıyor.</p>
+          <div class="stat" style="margin-top:28px" data-tr="Sırada" data-en="Next">Sırada</div>
+          <p data-tr="Dönüşüm modülünü bir üniversite laboratuvarında asbest içermeyen benzer bir mineralle test etmek ve dönüşümü XRD analiziyle kanıtlamak." data-en="Testing the conversion module in a university lab with a similar, asbestos-free mineral and confirming the conversion with XRD analysis.">Dönüşüm modülünü bir üniversite laboratuvarında asbest içermeyen benzer bir mineralle test etmek ve dönüşümü XRD analiziyle kanıtlamak.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="kaplama">
+    <div class="wrap">
+      <div class="kicker" data-tr="Kaplama" data-en="Coating">Kaplama</div>
+      <h2 data-tr="Sökülemeyen asbest için: yerinde tut" data-en="For asbestos that can't be removed: hold it in place">Sökülemeyen asbest için: yerinde tut</h2>
+      <p class="lead" data-tr="Betona gömülü ya da sökülmesi riskli asbest için, lifleri yerinde tutan bir kaplama sıvısı geliştiriyoruz. Sodyum silikat ve kil bazlı, su bazlı ve organik çözücü içermeyen bir formül üzerinde çalışıyoruz. İçerdiği demir oksit sayesinde kaplamanın RF ile izlenebilmesini hedefliyoruz." data-en="For asbestos embedded in concrete or risky to remove, we are developing a coating that holds fibres in place. We are working on a sodium-silicate and clay based, water-based formula with no organic solvents. Its iron-oxide additive aims to make the coating trackable with RF.">Betona gömülü ya da sökülmesi riskli asbest için, lifleri yerinde tutan bir kaplama sıvısı geliştiriyoruz. Sodyum silikat ve kil bazlı, su bazlı ve organik çözücü içermeyen bir formül üzerinde çalışıyoruz. İçerdiği demir oksit sayesinde kaplamanın RF ile izlenebilmesini hedefliyoruz.</p>
+      <div class="grid3">
+        <div class="card"><h3 data-tr="Yanmaz" data-en="Non-flammable">Yanmaz</h3><p data-tr="İnorganik bağlayıcı ve kil bazlı." data-en="Inorganic binder and clay based.">İnorganik bağlayıcı ve kil bazlı.</p></div>
+        <div class="card"><h3 data-tr="Çözücüsüz" data-en="Solvent-free">Çözücüsüz</h3><p data-tr="Su bazlı, uçucu organik çözücü içermiyor." data-en="Water-based, no volatile organic solvents.">Su bazlı, uçucu organik çözücü içermiyor.</p></div>
+        <div class="card"><h3 data-tr="İzlenebilir" data-en="Trackable">İzlenebilir</h3><p data-tr="Kaplamanın sağlamlığını RF ile takip etmeyi hedefliyoruz." data-en="We aim to monitor the coating's integrity with RF.">Kaplamanın sağlamlığını RF ile takip etmeyi hedefliyoruz.</p></div>
+      </div>
+    </div>
+  </section>
+  <section id="iletisim">
+    <div class="wrap">
+      <div class="kicker" data-tr="İletişim" data-en="Contact">İletişim</div>
+      <h2 data-tr="Bizimle iletişime geçin" data-en="Get in touch">Bizimle iletişime geçin</h2>
+      <p class="lead" data-tr="Proje, iş birliği ya da sorularınız için bize ulaşabilirsiniz." data-en="Reach out to us about the project, collaboration or any questions.">Proje, iş birliği ya da sorularınız için bize ulaşabilirsiniz.</p>
+      <div class="contact">
+        <a href="mailto:dorukaykanat@gmail.com">
+          <div class="k" data-tr="E-posta" data-en="Email">E-posta</div>
+          <div class="v">dorukaykanat@gmail.com</div>
+        </a>
+        <a href="tel:+905053393997">
+          <div class="k" data-tr="Telefon" data-en="Phone">Telefon</div>
+          <div class="v">0505 339 39 97</div>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="logo" style="font-size:16px">ASBES<span>TRON</span></div>
+    <div data-tr="TRT Genç Bir Fikrin mi Var? yarı finalisti" data-en="TRT Genç 'Bir Fikrin mi Var?' semifinalist">TRT Genç Bir Fikrin mi Var? yarı finalisti</div>
+  </div>
+</footer>
+
+<script>
+  let dil = 'tr';
+  try { dil = localStorage.getItem('asbestron-dil') || 'tr'; } catch (e) {}
+
+  function uygula(d) {
+    dil = d;
+    document.documentElement.lang = d;
+    document.querySelectorAll('[data-tr]').forEach(el => {
+      el.innerHTML = el.getAttribute('data-' + d);
+    });
+    document.getElementById('lang').textContent = d === 'tr' ? 'EN' : 'TR';
+    try { localStorage.setItem('asbestron-dil', d); } catch (e) {}
+  }
+
+  document.getElementById('lang').addEventListener('click', () => uygula(dil === 'tr' ? 'en' : 'tr'));
+  if (dil !== 'tr') uygula(dil);
+</script>
+</body>
+</html>
